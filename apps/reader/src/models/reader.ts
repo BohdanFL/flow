@@ -87,6 +87,9 @@ export class BookTab extends BaseTab {
   results?: IMatch[]
   activeResultID?: string
   rendered = false
+  locationsGenerated = false
+  totalPages = 0
+  currentPage = 0
 
   get container() {
     return this?.rendition?.manager?.container as HTMLDivElement | undefined
@@ -403,6 +406,12 @@ export class BookTab extends BaseTab {
 
         this.updateBook({ cfi: start.cfi, percentage })
       }
+
+      if (this.locationsGenerated && this.epub?.locations) {
+        this.currentPage = this.epub.locations.locationFromCfi(
+          loc.start.cfi,
+        ) as unknown as number
+      }
     })
 
     this.rendition.on('attached', (...args: any[]) => {
@@ -425,6 +434,24 @@ export class BookTab extends BaseTab {
     this.rendition.on('removed', (...args: any[]) => {
       console.log('removed', args)
     })
+
+    this.epub.ready
+      .then(() => {
+        return this.epub?.locations.generate(1600)
+      })
+      .then((locations) => {
+        if (locations) {
+          this.locationsGenerated = true
+          this.totalPages = this.epub?.locations.length() ?? 0
+          if (this.location?.start.cfi) {
+            this.currentPage =
+              (this.epub?.locations.locationFromCfi(
+                this.location.start.cfi,
+              ) as unknown as number) ?? 0
+          }
+        }
+      })
+      .catch(console.error)
   }
 
   constructor(public book: BookRecord) {

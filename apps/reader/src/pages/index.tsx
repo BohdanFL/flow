@@ -15,6 +15,8 @@ import { useSet } from 'react-use'
 import { usePrevious } from 'react-use'
 
 import { ReaderGridView, Button, TextField, DropZone } from '../components'
+import { openStartSessionModal } from '../components/SessionOverlay'
+import { openTrackingModal } from '../components/TrackingStats'
 import { BookRecord, CoverRecord, db } from '../db'
 import { addFile, fetchBook, handleFiles } from '../file'
 import {
@@ -425,18 +427,39 @@ const Book: React.FC<BookProps> = ({
         )}
       </div>
 
-      <div
-        className="line-clamp-2 text-on-surface-variant typescale-body-small lg:typescale-body-medium mt-2 w-full"
-        title={book.name}
-      >
-        <MdCheckCircle
-          className={clsx(
-            'mr-1 mb-0.5 inline',
-            remoteFile ? 'text-tertiary' : 'text-surface-variant',
-          )}
-          size={16}
-        />
-        {book.name}
+      <div className="mt-2 flex w-full flex-col gap-1" title={book.name}>
+        <div className="line-clamp-2 text-on-surface-variant typescale-body-small lg:typescale-body-medium">
+          <MdCheckCircle
+            className={clsx(
+              'mr-1 mb-0.5 inline',
+              remoteFile ? 'text-tertiary' : 'text-surface-variant',
+            )}
+            size={16}
+          />
+          {book.name}
+        </div>
+
+        <div className="divide-outline/20 flex w-full divide-x">
+          <button
+            className="text-tertiary hover:bg-surface-variant/50 flex-1 py-1 text-center text-xs"
+            onClick={(e) => {
+              e.stopPropagation()
+              openStartSessionModal(book.id)
+            }}
+          >
+            Track Read
+          </button>
+
+          <button
+            className="text-tertiary hover:bg-surface-variant/50 flex-1 py-1 text-center text-xs"
+            onClick={(e) => {
+              e.stopPropagation()
+              openTrackingModal(book.id)
+            }}
+          >
+            Stats
+          </button>
+        </div>
       </div>
     </div>
   )

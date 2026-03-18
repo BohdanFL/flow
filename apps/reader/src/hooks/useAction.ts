@@ -8,6 +8,7 @@ export type Action =
   | 'image'
   | 'timeline'
   | 'theme'
+  | 'tracking'
 export const actionState = atom<Action | undefined>({
   key: 'action',
   default: undefined,

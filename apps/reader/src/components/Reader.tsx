@@ -423,7 +423,8 @@ interface ReaderPaneHeaderProps {
   tab: BookTab
 }
 const ReaderPaneHeader: React.FC<ReaderPaneHeaderProps> = ({ tab }) => {
-  const { location } = useSnapshot(tab)
+  const { location, locationsGenerated, currentPage, totalPages } =
+    useSnapshot(tab)
   const navPath = tab.getNavPath()
 
   useEffect(() => {
@@ -445,7 +446,15 @@ const ReaderPaneHeader: React.FC<ReaderPaneHeaderProps> = ({ tab }) => {
       </div>
       {location && (
         <div className="shrink-0">
-          {location.start.displayed.page} / {location.start.displayed.total}
+          {locationsGenerated ? (
+            <>
+              {currentPage} / {totalPages}
+            </>
+          ) : (
+            <>
+              {location.start.displayed.page} / {location.start.displayed.total}
+            </>
+          )}
         </div>
       )}
     </Bar>

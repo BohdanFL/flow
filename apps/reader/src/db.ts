@@ -34,15 +34,30 @@ export interface BookRecord {
   }
 }
 
+export interface ReadingSessionRecord {
+  id: string
+  bookId: string
+  startTime: number
+  endTime: number | null
+  startPage: number
+  endPage: number | null
+  activeDurationMs: number
+}
+
 export class DB extends Dexie {
   // 'books' is added by dexie when declaring the stores()
   // We just tell the typing system this is the case
   files!: Table<FileRecord>
   covers!: Table<CoverRecord>
   books!: Table<BookRecord>
+  sessions!: Table<ReadingSessionRecord>
 
   constructor(name: string) {
     super(name)
+
+    this.version(6).stores({
+      sessions: 'id, bookId, startTime, endTime',
+    })
 
     this.version(5).stores({
       books:

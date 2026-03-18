@@ -1234,9 +1234,11 @@ class Contents {
       this.documentElement.style[WRITING_MODE] = mode
     }
 
-    return (
-      this.window.getComputedStyle(this.documentElement)[WRITING_MODE] || ''
-    )
+    const computedStyle =
+      this.window && this.window.getComputedStyle
+        ? this.window.getComputedStyle(this.documentElement)
+        : null
+    return computedStyle ? computedStyle[WRITING_MODE] || '' : ''
   }
 
   /**
