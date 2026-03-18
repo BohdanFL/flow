@@ -29,8 +29,6 @@ import { reader, useReaderSnapshot } from '../models'
 import { navbarState } from '../state'
 import { activeClass } from '../styles'
 
-import { SessionOverlay } from './SessionOverlay'
-import { TrackingModal } from './TrackingStats'
 import { SplitView, useSplitViewItem } from './base'
 import { Settings } from './pages'
 import { AnnotationView } from './viewlets/AnnotationView'
@@ -63,8 +61,6 @@ export const Layout: React.FC = ({ children }) => {
         {ready && <SideBar />}
         {ready && <Reader>{children}</Reader>}
       </SplitView>
-      <SessionOverlay />
-      <TrackingModal />
     </div>
   )
 }
